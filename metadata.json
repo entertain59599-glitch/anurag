@@ -1,0 +1,6 @@
+{
+  "name": "Velocity Road Survival",
+  "description": "An immersive 3D highway survival driving game built with Three.js. Steer, accelerate, and avoid obstacles along a scenic coastal highway.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #030712;
+  color: #f3f4f6;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* Custom glowing effects */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.45);
+}
+
+.glow-pink {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.45);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(30, 58, 138, 0.45);
+}
+
+/* Futuristic Scanline Effect */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 99;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Glassmorphism high-tech panel */
+.glass-panel {
+  background: rgba(8, 14, 28, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-pink {
+  background: rgba(20, 8, 14, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(236, 72, 153, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-red {
+  background: rgba(18, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+.glass-panel-blue {
+  background: rgba(8, 14, 28, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* HUD elements glow text */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.75);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(30, 58, 138, 0.75);
+}
+
+.text-glow-yellow {
+  text-shadow: 0 0 10px rgba(234, 179, 8, 0.65);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+}
+
+/* Animation keyframes */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.3));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.6));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+.glitch-text {
+  animation: glitch 1s infinite linear alternate-reverse;
+}
+
+@keyframes phone-rotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
+
+.animate-phone-rotate {
+  animation: phone-rotate 2s infinite ease-in-out;
+}
+
+/* Short viewport height overrides (for rotated mobile phones in landscape mode) */
+@media (max-height: 520px) {
+  /* Reduce outer padding of the main menu */
+  .absolute.inset-0.bg-gradient-to-b {
+    padding: 0.25rem !important;
+  }
+
+  /* Compact the header bar */
+  .border-b.border-slate-900.pb-1 {
+    padding-bottom: 0.15rem !important;
+  }
+  .border-b.border-slate-900 h1 {
+    font-size: 0.85rem !important;
+  }
+  .border-b.border-slate-900 button, 
+  .border-b.border-slate-900 div {
+    font-size: 0.55rem !important;
+    padding: 0.1rem 0.35rem !important;
+  }
+
+  /* Tuning Cabinet / Columns padding and gap */
+  .w-\[38\%\], .w-\[34\%\], .w-\[28\%\], .md\:w-\[38\%\], .md\:w-\[34\%\], .md\:w-\[28\%\] {
+    padding: 0.35rem !important;
+    gap: 0.2rem !important;
+    border-radius: 0.5rem !important;
+  }
+
+  /* Headers inside columns */
+  .border-b.border-slate-900.pb-0\.5 {
+    padding-bottom: 0.1rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .border-b.border-slate-900.pb-0\.5 span {
+    font-size: 0.55rem !important;
+  }
+
+  /* Tuning cabinet buttons */
+  .grid.grid-cols-3.gap-1 {
+    gap: 0.15rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .grid.grid-cols-3.gap-1 button {
+    font-size: 0.55rem !important;
+    padding: 0.1rem 0 !important;
+  }
+
+  /* Active weather selection buttons inside Column 1 */
+  .grid-cols-5.gap-0\.5 {
+    gap: 0.15rem !important;
+  }
+  .grid-cols-5.gap-0\.5 button {
+    min-height: 26px !important;
+    padding: 0.1rem !important;
+    font-size: 0.45rem !important;
+    border-radius: 0.35rem !important;
+  }
+  .grid-cols-5.gap-0\.5 button span {
+    font-size: 0.4rem !important;
+  }
+  .grid-cols-5.gap-0\.5 button svg {
+    width: 0.75rem !important;
+    height: 0.75rem !important;
+  }
+
+  /* Color selection buttons */
+  .grid-cols-6.gap-0\.5 {
+    gap: 0.15rem !important;
+  }
+  .grid-cols-6.gap-0\.5 button {
+    height: 1.25rem !important;
+    border-radius: 0.35rem !important;
+  }
+
+  /* Finish selection buttons */
+  .grid-cols-5.gap-0\.5 button {
+    padding: 0.15rem 0.05rem !important;
+    font-size: 0.45rem !important;
+  }
+
+  /* Top Banner Accent in Column 2 */
+  .inline-flex.items-center.gap-1 {
+    font-size: 0.55rem !important;
+    padding: 0.1rem 0.4rem !important;
+  }
+
+  /* Attempts Section inside Column 2 */
+  .w-full.bg-slate-950\/70 {
+    padding: 0.2rem !important;
+    gap: 0.1rem !important;
+  }
+  .w-full.bg-slate-950\/70 span {
+    font-size: 0.45rem !important;
+  }
+
+  /* Commence Run button */
+  .w-full.bg-gradient-to-r.from-cyan-400,
+  .w-full.bg-gradient-to-r.from-red-600 {
+    padding: 0.35rem 0.5rem !important;
+    font-size: 0.65rem !important;
+    border-radius: 0.4rem !important;
+  }
+
+  /* Bonus claim button */
+  .px-2.py-0\.5.bg-gradient-to-r {
+    font-size: 0.45rem !important;
+    padding: 0.1rem 0.4rem !important;
+  }
+
+  /* Steering panel controls inside Column 3 */
+  .flex.flex-col.gap-1 button {
+    padding: 0.2rem 0.3rem !important;
+    font-size: 0.55rem !important;
+    border-radius: 0.35rem !important;
+  }
+  .flex.flex-col.gap-1 button svg {
+    width: 0.65rem !important;
+    height: 0.65rem !important;
+  }
+
+  /* Instructions box */
+  .bg-slate-950\/60.p-1 {
+    padding: 0.25rem !important;
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.15rem !important;
+  }
+  .bg-slate-950\/60.p-1 p {
+    font-size: 0.5rem !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Telemetry status footer in Column 3 */
+  .flex.flex-col.gap-0\.5.font-mono {
+    font-size: 0.45rem !important;
+    padding-top: 0.2rem !important;
+  }
+
+  /* Bottom Telemetry Footer */
+  .w-full.flex.justify-between.items-center.text-\[7px\] {
+    font-size: 0.5rem !important;
+    padding-top: 0.15rem !important;
+  }
+  .w-full.flex.justify-between.items-center.text-\[7px\] button svg {
+    width: 0.65rem !important;
+    height: 0.65rem !important;
+  }
+}
+
+/* Custom shake animation for obstacle damage impact feedback */
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+  20%, 40%, 60%, 80% { transform: translate(3px, -2px) rotate(0.3deg); }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+
